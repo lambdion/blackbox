@@ -1,7 +1,9 @@
 (import curses
         hy
-        graphics [allowed? printgrid pstr]
+        graphics [allowed? printgrid pstr pstr-char]
         blackbox [gengrid oob? laser])
+(require hyrule [case])
+
 
 (setv testgrid [[" " "H" " " " " "R" " " " " " "]
                 [" " " " " " "O" " " " " " " " "]
@@ -20,6 +22,29 @@
             :down  ["KEY_DOWN" "j" "s"]
             :place [" " "e"]})
 
+(defn dwim [s pos grid n]
+  (let [direction (oob? n #* pos)]
+    (if direction
+        (fire s pos grid n direction)
+        (guess s pos grid n))))
+
+(defn guess [s pos grid n]
+  (if (= (get grid #* pos) " ")
+      (pstr-char s pos grid n "O" True)
+      (pstr-char s pos grid n " " True)))
+
+(defn fire [s pos grid n direction]
+  (global count)
+  (let [outcome (laser grid direction #* pos :initial? True)] ; The outcome of firing is given by laser
+    ;; (print outcome :file stderr)
+    (case outcome
+          None (pstr-char s pos grid n "H" True) ; If outcome is False, its a hit
+          pos (pstr-char s pos grid n "R" True) ; If outcome is same as start, its a reflection
+          else (do ; Otherwise, its a deflection, so set both positions to the id number
+                 (pstr-char s outcome grid n count False)
+                 (pstr-char s pos grid n count True)
+                 (+= count 1)))))
+
 (defn main [s grid n keys]
   ;; Curses Preamble
   (curses.noecho)
@@ -31,12 +56,14 @@
   (printgrid s grid n)
   (setv pos [0 0]) ; Initialize pos, [row column]
   (pstr s pos grid n True) ; Highlight initial location
+  (global count)
+  (setv count 1)
 
   ;; Keypress Loop
   (while True
     (setv key (s.getkey))
     (cond (in key (get keys :quit)) (break)
-          (in key (get keys :place)) (pass)
+          (in key (get keys :place)) (dwim s pos grid n)
           ;; For each direction key, do nothing if not allowed, otherwise disable hl, move pos, and enable hl in new location
           (in key (get keys :right)) (when (allowed? pos n 'right)
                                        (pstr s pos grid n False)

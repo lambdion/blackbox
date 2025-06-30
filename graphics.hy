@@ -23,7 +23,7 @@
         'up (> (get gridpos 0) 0)
         'down (< (get gridpos 0) (+ n 1))))
 
-;; Helper function to modify the grid once its printed
+;; Helper functions to modify the grid once its printed
 ;; They call graphpos (meaning they take grid coordinates not graphical ones) and neaten up the highlighting
 (defn pstr [screen grid-coords grid n hl?]
   "screen.addstr the character at grid-coords in array grid of size n, to the position decided by graphpos(grid-coords, n)"
@@ -32,6 +32,16 @@
     (if hl?
         (screen.addstr #* graphical-coords char curses.A_STANDOUT)
         (screen.addstr #* graphical-coords char))))
+;; This one also modifies grid as well as printing visually
+(defn pstr-char [screen grid-coords grid n char hl?]
+  (let [graphical-coords (graphpos grid-coords n) ; Convert the position to a graphical one)
+        row (get grid-coords 0)
+        col (get grid-coords 1) ; These must be extracted because Hy doesn't allow unpacking inside (setv (get)) expressions (???)
+        char (str char)]
+    (if hl?
+        (screen.addstr #* graphical-coords char curses.A_STANDOUT)
+        (screen.addstr #* graphical-coords char))
+    (setv (get grid row col) (str char)))) ;; Note that this function always has highlight turned on under the assumption it will only be called to modify the location the cursor is on
 
 (defn printgrid [screen grid n]
   "Print the game grid of size n in the upper left corner of curses stdscr screen"
