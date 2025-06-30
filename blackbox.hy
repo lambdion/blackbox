@@ -16,6 +16,7 @@
       (-= atoms 1)) ; Decrement atoms
     grid))
 
+;; Development helper functions
 (defn ppgrid [grid]
   "Print grid"
   (defn join [array] (.join "" (lfor x array (str x))))
@@ -101,15 +102,3 @@
           (do (print right "RIGHT ATOM TURNING") (laser grid anticlockwise row col))
           True
           (do (print "NOTHING MOVING") (laser grid direction #* ahead)))))
-
-(setv g (gengrid 6 4))
-(ppgrid g)
-(setv i 1)
-(while (> i 0)
-  (let [user (input)]
-    (try (setv user (int user))
-         (except [ValueError]
-           (setv i -1))
-         (else (setv g (fire i g 6 (// user 10) (% user 10)))
-               (+= i 1)
-               (ppgrid g)))))
