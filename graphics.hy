@@ -3,21 +3,6 @@
 (import time [sleep])
 (require hyrule [case])
 
-(setv grid [[" " "H" " " " " "R" " " " " " "]
-            [" " " " " " "O" " " " " " " " "]
-            ["R" " " " " " " " " " " " " "R"]
-            [" " "O" " " " " " " " " " " " "]
-            [" " " " " " "O" " " "O" " " "H"]
-            ["1" " " " " " " " " " " " " " "]
-            [" " " " " " " " " " " " " " " "]
-            [" " " " "1" " " " " " " " " " "]]
-      n 6
-      keys {:quit  ["q" "^["]
-            :right ["KEY_RIGHT" "l" "d"]
-            :left  ["KEY_LEFT" "h" "a"]
-            :up    ["KEY_UP" "k" "w"]
-            :down  ["KEY_DOWN" "j" "s"]})
-
 ;; grid stores an n+2 by n+2 2d array of single character strings, the current state of the game board
 ;; The inner n by n grid is the black box, the outer rim is is the tomographic traces
 ;; A pair of [row column] coordinates in grid are referred to as a gridpos
@@ -38,7 +23,7 @@
         'up (> (get gridpos 0) 0)
         'down (< (get gridpos 0) (+ n 1))))
 
-(defn main [s]
+(defn main [s grid n keys]
   (curses.noecho)
   (curses.cbreak)
   (s.keypad True)
@@ -112,5 +97,3 @@
                                       (pstr pos grid n False)
                                       (+= (get pos 0) 1)
                                       (pstr pos grid n True)))))
-
-(curses.wrapper main)
