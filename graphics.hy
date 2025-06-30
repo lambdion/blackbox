@@ -58,7 +58,6 @@
           (s.addstr row col char hl)
           (s.addstr row col char))))
 
-
   ;; Print Grid
   ;; Iterate through rows i
   (for [i (range (+ n 4))]
@@ -89,6 +88,9 @@
                              (.join "" (cut (get grid j) 1 (+ n 1)))
                              edge
                              (get grid j (+ n 1)))))))
+
+  (pstr pos grid n True) ; Highlight initial location
+
   ;; Keypress Loop
   (while True
     (setv key (s.getkey))
