@@ -4,7 +4,6 @@
         blackbox [gengrid oob? laser])
 (require hyrule [case])
 
-
 (setv testgrid [[" " "H" " " " " "R" " " " " " "]
                 [" " " " " " "O" " " " " " " " "]
                 ["R" " " " " " " " " " " " " "R"]
@@ -58,28 +57,30 @@
   (pstr s pos grid n True) ; Highlight initial location
   (global count)
   (setv count 1)
-
   ;; Keypress Loop
   (while True
     (setv key (s.getkey))
-    (cond (in key (get keys :quit)) (break)
-          (in key (get keys :place)) (dwim s pos grid n)
-          ;; For each direction key, do nothing if not allowed, otherwise disable hl, move pos, and enable hl in new location
-          (in key (get keys :right)) (when (allowed? pos n 'right)
-                                       (pstr s pos grid n False)
-                                       (+= (get pos 1) 1)
-                                       (pstr s pos grid n True))
-          (in key (get keys :left)) (when (allowed? pos n 'left)
-                                      (pstr s pos grid n False)
-                                      (-= (get pos 1) 1)
-                                      (pstr s pos grid n True))
-          (in key (get keys :up)) (when (allowed? pos n 'up)
-                                    (pstr s pos grid n False)
-                                    (-= (get pos 0) 1)
-                                    (pstr s pos grid n True))
-          (in key (get keys :down)) (when (allowed? pos n 'down)
-                                      (pstr s pos grid n False)
-                                      (+= (get pos 0) 1)
-                                      (pstr s pos grid n True)))))
+    (cond ;; For each direction key, do nothing if not allowed, otherwise disable hl, move pos, and enable hl in new location
+      (in key (get keys :right)) (when (allowed? pos n 'right)
+                                   (pstr s pos grid n False)
+                                   (+= (get pos 1) 1)
+                                   (pstr s pos grid n True))
+      (in key (get keys :left)) (when (allowed? pos n 'left)
+                                  (pstr s pos grid n False)
+                                  (-= (get pos 1) 1)
+                                  (pstr s pos grid n True))
+      (in key (get keys :up)) (when (allowed? pos n 'up)
+                                (pstr s pos grid n False)
+                                (-= (get pos 0) 1)
+                                (pstr s pos grid n True))
+      (in key (get keys :down)) (when (allowed? pos n 'down)
+                                  (pstr s pos grid n False)
+                                  (+= (get pos 0) 1)
+                                  (pstr s pos grid n True))
+      ;; Call the dwim function when the player interacts to either place a guess or fire a laser
+      (in key (get keys :place)) (dwim s pos grid n)
+      ;; TODO Call the check function when the player exits
+      (in key (get keys :quit)) (break))))
+
 
 (curses.wrapper main grid n keys)
