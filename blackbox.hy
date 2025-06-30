@@ -37,8 +37,8 @@
   (for [row grid]
     (print (.join "" row))))
 
-(defn oob [size row col]
-  "Return direction symbol if the coords [x y] are out of bounds for a game of size size, otherwise False"
+(defn oob? [size row col]
+  "Return direction symbol if the coords [x y] are out of bounds for a game of size size, otherwise None"
   ;; Out of Bounds means any of x and y are 0 or size+1
   (cond
     (= col 0) 'right
@@ -47,10 +47,11 @@
     (= row (+ size 1)) 'up
     True None))
 
+;; This function is not used by main.hy, it was used in development as an experiment of what main.hy would have to do once its written
 (defn fire [id grid size row col]
   "Return grid modified to show the outcome of firing laser number id from [x y] in a grid of size size"
-  ;; Note that row and col must be out of bounds otherwise oob will return False and direction will be None
-  (let [direction (oob size row col) ; The starting direction is given by oob
+  ;; Note that row and col must be out of bounds otherwise oob? will return None and direction will be None
+  (let [direction (oob? size row col) ; The starting direction is given by oob?
         outcome (laser grid direction row col :initial? True)] ; The outcome of firing is given by laser
     (case outcome
           None (setv (get grid row col) "H") ; If outcome is False, its a hit
@@ -90,15 +91,13 @@
                             'left 'down
                             'down 'right
                             'up 'left)]
-    (print "AT" row col "FACING" direction)
-    (print "LOOKING AT" ahead)
-    (cond (and (oob (- (len grid) 2) row col) (not initial?))
-          (do (print row col "OOB EXITING") [row col])
+    (cond (and (oob? (- (len grid) 2) row col) (not initial?))
+          [row col]
           (atom? #* ahead)
-          (do (print ahead "IS ATOM EXITING") None)
+          None
           (atom? #* left)
-          (do (print left "LEFT ATOM TURNING") (laser grid clockwise row col))
+          (laser grid clockwise row col)
           (atom? #* right)
-          (do (print right "RIGHT ATOM TURNING") (laser grid anticlockwise row col))
+          (laser grid anticlockwise row col)
           True
-          (do (print "NOTHING MOVING") (laser grid direction #* ahead)))))
+          (laser grid direction #* ahead))))

@@ -24,6 +24,7 @@
         'down (< (get gridpos 0) (+ n 1))))
 
 ;; Helper function to modify the grid once its printed
+;; They call graphpos (meaning they take grid coordinates not graphical ones) and neaten up the highlighting
 (defn pstr [screen grid-coords grid n hl?]
   "screen.addstr the character at grid-coords in array grid of size n, to the position decided by graphpos(grid-coords, n)"
   (let [graphical-coords (graphpos grid-coords n) ; Convert the position to a graphical one

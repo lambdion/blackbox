@@ -1,7 +1,7 @@
 (import curses
         hy
         graphics [allowed? printgrid pstr]
-        blackbox [gengrid])
+        blackbox [gengrid oob? laser])
 
 (setv testgrid [[" " "H" " " " " "R" " " " " " "]
                 [" " " " " " "O" " " " " " " " "]
@@ -27,10 +27,9 @@
   (s.keypad True)
   (curses.curs_set 0)
   (s.clear)
-
   ;; Print Game Board
   (printgrid s grid n)
-  (setv pos [0 0]) ; Initialize pos
+  (setv pos [0 0]) ; Initialize pos, [row column]
   (pstr s pos grid n True) ; Highlight initial location
 
   ;; Keypress Loop
