@@ -17,3 +17,18 @@ Run ~M-x blackbox~ in GNU [[https://www.gnu.org/software/emacs/][EMACS]].
 - Manual: https://www.khoury.northeastern.edu/home/sbratus/com1101/blackbox-rules.txt
 ** This One
 This repository contains a basic TUI implementation based on Emacs’, using =ncurses= and written in =hy=.
+Use arrow keys (or WASD/HJKL) to move around, press *Space* to interact with a cell, press *Enter* or *Q* to finish.
+*** Key
+| Letter | Meaning                          |
+|--------+----------------------------------|
+| H      | Hit/Absorbed                     |
+| R      | Reflection                       |
+| 1      | (Or any other number) Deflection |
+| O      | Atom (Guess)                     |
+| 0      | Incorrect Guess                  |
+| o      | Unguessed Atom                   |
+* Todo-List
+- Fix error when firing from corner
+- Exit precautions; should *Enter* and *Q* behave differently?
+- What happens when deflections>9?
+- Store a record more advanced than count so that repeatedly firing in a spot already used doesn't just keep increasing it
