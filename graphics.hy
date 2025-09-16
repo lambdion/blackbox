@@ -8,6 +8,10 @@
 ;; A pair of [row column] coordinates in grid are referred to as a gridpos
 ;; Because of the printed border made of box-drawing characters between the outer rim and the black box, the coordinates ncurses needs are slightly different, a graphpos (graphical postion)
 
+(defn gengraphgrid [n]
+  "Create a square 2d array of size n+2"
+  (lfor row (range (+ n 2)) (lfor col (range (+ n 2)) " ")))
+
 (defn graphpos [gridpos n]
   "Take a position in a grid of size n and return the graphical location this corresponds to, in order to take into account the border."
   (lfor coord gridpos (case coord
@@ -32,6 +36,7 @@
     (if hl?
         (screen.addstr #* graphical-coords char curses.A_STANDOUT)
         (screen.addstr #* graphical-coords char))))
+
 ;; This one also modifies grid as well as printing visually
 (defn pstr-char [screen grid-coords grid n char hl?]
   (let [graphical-coords (graphpos grid-coords n) ; Convert the position to a graphical one)

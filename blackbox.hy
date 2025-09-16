@@ -3,6 +3,7 @@
 
 (defn gengrid [size atoms]
   "Create a square 2d array of size size+2, with the internal space being filled with atoms amount of 'O's and all other cells with spaces"
+  ;; The outer rim is conceptually where the player can fire lasers from, the inner square the player cannot know or modify
   (let [gridsize (+ size 2) ; Actual size of array
         grid (lfor row (range gridsize) (lfor col (range gridsize) " "))] ; Create grid
     (while (> atoms 0) ; Repeat atoms number of times
@@ -40,6 +41,8 @@
 (defn oob? [size row col]
   "Return direction symbol if the coords [x y] are out of bounds for a game of size size, otherwise None"
   ;; Out of Bounds means any of x and y are 0 or size+1
+  ;; The direction symbol points away from the edge
+  ;; Behavior in corner squares doesnt matter i think
   (cond
     (= col 0) 'right
     (= col (+ size 1)) 'left
