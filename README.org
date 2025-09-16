@@ -1,0 +1,19 @@
+#+title: Blackbox
+Blackbox is an abstract grid-based game in which the location of hidden particles must be deduced from the deflection of rays, inspired by real CAT scan tomography.
+- [[https://en.wikipedia.org/wiki/Black_Box_(game)][Wikipedia]]
+- https://boardgamegeek.com/browse/weblink/thing/165
+* Gameplay
+The player selects a cell around the outside of a grid, which contains a known number of particles/atoms spread within it. Conceptually, a ray is then fired inwards from the place the player chooses, which may be either deflected, reflected, or absorbed. These outcomes are indicated to the player around the outside of the black box, using colors, shapes, or letters and numbers.
+A ray which hits an atom straight on is absorbed. A ray which reaches the corner of an atom is deflected 90° away from the atom. The ray may turn around 180° if it deflects off of two atoms, on its right *and* left. The player is told if a ray is absorbed, and where the ray exits if it did. Reflection is when the ray exits at the entry point, but alone this does not guarantee any information about the box since it could have undergone any number of deflections before doing so.
+The aim of the game is to correctly guess the locations of the particles with as few laser beams as possible, though implementations vary on the exact scoring mechanism. Usually, the player can place a guess in any interior cell throughout the game, and the correctness is only checked when the player submits their answer.
+* Implementations
+The game may be played with paper and pencil, with a second player tasked with hiding the atoms, and board game versions were produced in the 70s, but it lends itself well to computer implementations, reminding one of Minesweeper or Sudokus.
+** Web
+The 12th version of Black Box [[https://www.manning.com/authors/bear-bibeault][Bear Bibeault]] has made over his life may be found at [[https://theblackbox.games]]
+Jon Urry also has a neat version here: https://blackbox.urry.me/
+** Emacs
+Run ~M-x blackbox~ in GNU [[https://www.gnu.org/software/emacs/][EMACS]].
+- Source code: https://github.com/emacs-mirror/emacs/blob/master/lisp/play/blackbox.el
+- Manual: https://www.khoury.northeastern.edu/home/sbratus/com1101/blackbox-rules.txt
+** This One
+This repository contains a basic TUI implementation based on Emacs’, using =ncurses= and written in =hy=.
